@@ -4,10 +4,16 @@ import { SectionContainerComponent } from '../../../../../shared/layout/section-
 import { SectionHeaderComponent } from '../../../../../shared/layout/section-header/section-header.component';
 import { AchievementCardComponent } from './achievement-card/achievement-card.component';
 import { LocalizationService } from '../../../../../core/i18n/localization.service';
+import { ScrollRevealDirective } from '../../../../../shared/directives/scroll-reveal.directive';
 
 @Component({
   selector: 'achievement-section',
-  imports: [SectionContainerComponent, SectionHeaderComponent, AchievementCardComponent],
+  imports: [
+    SectionContainerComponent,
+    SectionHeaderComponent,
+    AchievementCardComponent,
+    ScrollRevealDirective,
+  ],
   templateUrl: './achievement-section.component.html',
 })
 export class AchievementSectionComponent {

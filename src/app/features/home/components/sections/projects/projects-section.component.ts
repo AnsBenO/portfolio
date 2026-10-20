@@ -4,10 +4,16 @@ import { SectionContainerComponent } from '../../../../../shared/layout/section-
 import { SectionHeaderComponent } from '../../../../../shared/layout/section-header/section-header.component';
 import { ContentProjectCard } from './content-project-card/content-project-card.component';
 import { LocalizationService } from '../../../../../core/i18n/localization.service';
+import { ScrollRevealDirective } from '../../../../../shared/directives/scroll-reveal.directive';
 
 @Component({
   selector: 'projects-section',
-  imports: [SectionContainerComponent, SectionHeaderComponent, ContentProjectCard],
+  imports: [
+    SectionContainerComponent,
+    SectionHeaderComponent,
+    ContentProjectCard,
+    ScrollRevealDirective,
+  ],
   templateUrl: './projects-section.component.html',
 })
 export class ProjectsSectionComponent {

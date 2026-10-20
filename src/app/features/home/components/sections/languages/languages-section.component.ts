@@ -3,10 +3,11 @@ import { SectionContainerComponent } from '../../../../../shared/layout/section-
 import { SectionHeaderComponent } from '../../../../../shared/layout/section-header/section-header.component';
 import { PortfolioDataService } from '../../../../../core/services/portfolio-data.service';
 import { LocalizationService } from '../../../../../core/i18n/localization.service';
+import { ScrollRevealDirective } from '../../../../../shared/directives/scroll-reveal.directive';
 
 @Component({
   selector: 'languages-section',
-  imports: [SectionContainerComponent, SectionHeaderComponent],
+  imports: [SectionContainerComponent, SectionHeaderComponent, ScrollRevealDirective],
   templateUrl: './languages-section.component.html',
 })
 export class LanguagesSectionComponent {

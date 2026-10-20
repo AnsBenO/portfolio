@@ -4,10 +4,16 @@ import { SectionContainerComponent } from '../../../../../shared/layout/section-
 import { SectionHeaderComponent } from '../../../../../shared/layout/section-header/section-header.component';
 import { PortfolioDataService } from '../../../../../core/services/portfolio-data.service';
 import { LocalizationService } from '../../../../../core/i18n/localization.service';
+import { ScrollRevealDirective } from '../../../../../shared/directives/scroll-reveal.directive';
 
 @Component({
   selector: 'experience-section',
-  imports: [ExperienceCardComponent, SectionContainerComponent, SectionHeaderComponent],
+  imports: [
+    ExperienceCardComponent,
+    SectionContainerComponent,
+    SectionHeaderComponent,
+    ScrollRevealDirective,
+  ],
   templateUrl: './experience-section.component.html',
 })
 export class ExperienceSectionComponent {

@@ -8,8 +8,10 @@
 
     @if (achievements().length > 0) {
       <div class="mt-6 grid gap-4 sm:grid-cols-2">
-        @for (item of achievements(); track item.title) {
-          <achievement-card [achievement]="item"></achievement-card>
+        @for (item of achievements(); track item.title; let i = $index) {
+          <div appScrollReveal="fade-up" [scrollRevealDelay]="i * 80">
+            <achievement-card [achievement]="item"></achievement-card>
+          </div>
         }
       </div>
     }

@@ -6,6 +6,7 @@ import { GlassCardComponent } from '../../../../../shared/ui/glass-card/glass-ca
 import { TechnologyChipComponent } from '../../../../../shared/ui/technology-chip/technology-chip.component';
 import { PortfolioDataService } from '../../../../../core/services/portfolio-data.service';
 import { LocalizationService } from '../../../../../core/i18n/localization.service';
+import { ScrollRevealDirective } from '../../../../../shared/directives/scroll-reveal.directive';
 
 @Component({
   selector: 'about-section',
@@ -15,6 +16,7 @@ import { LocalizationService } from '../../../../../core/i18n/localization.servi
     StackComponent,
     GlassCardComponent,
     TechnologyChipComponent,
+    ScrollRevealDirective,
   ],
   templateUrl: './about-section.component.html',
 })

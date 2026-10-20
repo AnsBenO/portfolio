@@ -1,9 +1,11 @@
 import { Component, input } from '@angular/core';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
   selector: 'ui-section-header',
+  imports: [ScrollRevealDirective],
   template: `
-    <div class="flex flex-wrap items-start justify-between gap-4">
+    <div appScrollReveal="fade-up" class="flex flex-wrap items-start justify-between gap-4">
       <div>
         @if (eyebrow()) {
           <p class="eyebrow section-kicker">{{ eyebrow() }}</p>

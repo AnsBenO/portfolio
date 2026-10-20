@@ -1,9 +1,11 @@
 import { Component, computed, input } from '@angular/core';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
   selector: 'ui-skill-badge',
+  imports: [ScrollRevealDirective],
   template: `
-    <article class="skill-badge">
+    <article appScrollReveal="fade-up" class="skill-badge">
       <div class="flex items-center justify-between gap-3">
         <span class="font-medium text-[hsl(var(--text-1))]">{{ name() }}</span>
         <span class="text-xs text-[hsl(var(--text-2))]">{{ level() }}%</span>
