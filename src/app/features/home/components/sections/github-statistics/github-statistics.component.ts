@@ -64,25 +64,37 @@ export class GithubStatisticsComponent implements OnInit {
   };
 
   // Code activity
-  codeActivityData: ChartData<'line'> = {
+  codeActivityData: ChartData<'bar'> = {
     labels: [],
     datasets: [
       {
         label: 'Additions',
         data: [],
-        tension: 0.3,
       },
       {
         label: 'Deletions',
         data: [],
-        tension: 0.3,
       },
     ],
   };
 
-  codeActivityOptions: ChartConfiguration<'line'>['options'] = {
+  codeActivityOptions: ChartConfiguration<'bar'>['options'] = {
     responsive: true,
     maintainAspectRatio: false,
+    datasets: {
+      bar: {
+        categoryPercentage: 1,
+        barPercentage: 0.95,
+      },
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: {
+          precision: 0,
+        },
+      },
+    },
   };
 
   // Contribution activity
@@ -185,23 +197,34 @@ export class GithubStatisticsComponent implements OnInit {
       ],
     };
 
+    const monthlyCodeActivity = new Map<string, { additions: number; deletions: number }>();
+    for (const activity of stats.codeActivity ?? []) {
+      const month = activity.week.slice(0, 7);
+      const totals = monthlyCodeActivity.get(month) ?? { additions: 0, deletions: 0 };
+      totals.additions += activity.additions;
+      totals.deletions += activity.deletions;
+      monthlyCodeActivity.set(month, totals);
+    }
+
+    const monthlyCodeActivityEntries = [...monthlyCodeActivity.entries()].sort(
+      ([first], [second]) => first.localeCompare(second),
+    );
+
     this.codeActivityData = {
-      labels: (stats.codeActivity ?? []).map((activity) =>
-        new Date(activity.week).toLocaleDateString(locale, {
+      labels: monthlyCodeActivityEntries.map(([month]) =>
+        new Date(`${month}-01T00:00:00`).toLocaleDateString(locale, {
           month: 'short',
-          day: 'numeric',
+          year: '2-digit',
         }),
       ),
       datasets: [
         {
           label: this.localization.text('github.chartAdditions'),
-          data: stats.codeActivity?.map((activity) => activity.additions) ?? [],
-          tension: 0.3,
+          data: monthlyCodeActivityEntries.map(([, activity]) => activity.additions),
         },
         {
           label: this.localization.text('github.chartDeletions'),
-          data: stats.codeActivity?.map((activity) => activity.deletions) ?? [],
-          tension: 0.3,
+          data: monthlyCodeActivityEntries.map(([, activity]) => activity.deletions),
         },
       ],
     };
