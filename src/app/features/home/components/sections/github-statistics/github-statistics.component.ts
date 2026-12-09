@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, effect, inject, OnInit } from '@angular/core';
 import { GridComponent } from '../../../../../shared/layout/grid/grid.component';
 import { SectionContainerComponent } from '../../../../../shared/layout/section-container/section-container.component';
 import { SectionHeaderComponent } from '../../../../../shared/layout/section-header/section-header.component';
@@ -102,6 +102,7 @@ export class GithubStatisticsComponent implements OnInit {
     maintainAspectRatio: false,
   };
   private readonly githubStatisticsService = inject(GithubStatisticsService);
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
   protected readonly localization = inject(LocalizationService);
   private latestStats: GithubStats | null = null;
   isLoading = false;
@@ -134,11 +135,13 @@ export class GithubStatisticsComponent implements OnInit {
 
         this.latestStats = stats;
         this.updateChartData(stats, this.localization.locale());
+        this.changeDetectorRef.markForCheck();
       },
       error: (err) => {
         console.error('Failed to fetch GitHub statistics', err);
         this.hasError = true;
         this.isLoading = false;
+        this.changeDetectorRef.markForCheck();
       },
       complete: () => {
         this.isLoading = false;

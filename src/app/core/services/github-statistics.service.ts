@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 export interface GithubStats {
+  generatedAt?: string;
   username: string;
   name: string;
   followers: number;
@@ -41,7 +42,7 @@ export interface Repository {
   description: null | string;
   stars: number;
   forks: number;
-  language: string;
+  language: string | null;
   isFork: boolean;
   updatedAt: string;
 }

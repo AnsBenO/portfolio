@@ -44,6 +44,18 @@ To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use th
 ng test
 ```
 
+## GitHub statistics
+
+The public statistics snapshot is `public/stats.json`. The `Update GitHub statistics` workflow checks daily and refreshes the snapshot once 30 days have passed since its last successful generation. To refresh sooner, run that workflow manually and enable its `force` input.
+
+The workflow uses the repository-provided `GITHUB_TOKEN`. If GitHub has not finished calculating code frequency, the refresh retries and leaves the existing snapshot unchanged.
+
+To run the focused generator tests locally:
+
+```bash
+npm run test:stats
+```
+
 ## Running end-to-end tests
 
 For end-to-end (e2e) testing, run:

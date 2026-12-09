@@ -3,6 +3,6 @@ export const environment = {
 
   github: {
     username: 'ansbeno',
-    apiUrl: 'https://raw.githubusercontent.com/AnsBenO/ansbeno/main/stats.json',
+    apiUrl: '/stats.json',
   },
 };
