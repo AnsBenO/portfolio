@@ -1,4 +1,5 @@
 {
+  "generatedAt": "2026-12-10T16:51:58.818Z",
   "username": "AnsBenO",
   "name": "Anas BenOmar",
   "followers": 8,
@@ -1253,8 +1254,8 @@
     },
     {
       "week": "2026-12-06",
-      "additions": 108,
-      "deletions": 58
+      "additions": 3286,
+      "deletions": 81
     }
   ],
   "languages": [
@@ -1264,11 +1265,11 @@
     },
     {
       "name": "TypeScript",
-      "size": 3514430
+      "size": 3515227
     },
     {
       "name": "HTML",
-      "size": 1296718
+      "size": 1296717
     },
     {
       "name": "CSS",
@@ -1280,7 +1281,7 @@
     },
     {
       "name": "JavaScript",
-      "size": 30531
+      "size": 51639
     },
     {
       "name": "Python",
