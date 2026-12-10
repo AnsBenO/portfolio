@@ -3,7 +3,6 @@ import { DividerComponent } from '../../../../../shared/layout/divider/divider.c
 import { GridComponent } from '../../../../../shared/layout/grid/grid.component';
 import { StackComponent } from '../../../../../shared/layout/stack/stack.component';
 import { GlassCardComponent } from '../../../../../shared/ui/glass-card/glass-card.component';
-import { TechnologyChipComponent } from '../../../../../shared/ui/technology-chip/technology-chip.component';
 import { PortfolioDataService } from '../../../../../core/services/portfolio-data.service';
 import { LocalizationService } from '../../../../../core/i18n/localization.service';
 import { ScrollRevealDirective } from '../../../../../shared/directives/scroll-reveal.directive';
@@ -15,7 +14,6 @@ import { ScrollRevealDirective } from '../../../../../shared/directives/scroll-r
     GridComponent,
     StackComponent,
     GlassCardComponent,
-    TechnologyChipComponent,
     ScrollRevealDirective,
   ],
   templateUrl: './about-section.component.html',
@@ -25,6 +23,5 @@ export class AboutSectionComponent {
   protected readonly localization = inject(LocalizationService);
 
   protected readonly basics = this.portfolioData.basics;
-  protected readonly topTechnologies = this.portfolioData.topTechnologies;
   protected readonly profileFacts = this.portfolioData.aboutFacts;
 }

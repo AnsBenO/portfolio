@@ -61,8 +61,8 @@ export class IntroSectionComponent {
     return 'link';
   }
 
-  protected generateResume() {
+  protected async generateResume() {
     const data = this.portfolioData.getPortfolioData;
-    data && this.resumeService.generate(data);
+    data && (await this.resumeService.generate(data));
   }
 }

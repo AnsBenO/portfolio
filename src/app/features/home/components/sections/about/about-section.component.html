@@ -31,15 +31,6 @@
       </ui-grid>
 
       <ui-divider></ui-divider>
-
-      <div appScrollReveal="fade-up">
-        <p class="eyebrow">{{ localization.text('about.topStack') }}</p>
-        <div class="mt-3 flex flex-wrap gap-2">
-          @for (technology of topTechnologies(); track technology) {
-            <ui-technology-chip [label]="technology"></ui-technology-chip>
-          }
-        </div>
-      </div>
     </ui-stack>
   </ui-glass-card>
 </section>

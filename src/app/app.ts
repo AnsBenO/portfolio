@@ -5,9 +5,10 @@ import { AppShellComponent } from './shared/layout/app-shell/app-shell.component
 @Component({
   selector: 'app-root',
   imports: [AppShellComponent],
-  templateUrl: './app.html',
-  styleUrl: './app.css',
+  template: '<ui-app-shell></ui-app-shell>',
 })
 export class App {
-  private readonly brandIconService = inject(BrandIconService);
+  constructor() {
+    inject(BrandIconService);
+  }
 }

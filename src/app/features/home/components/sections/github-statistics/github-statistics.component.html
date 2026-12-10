@@ -1,12 +1,10 @@
 <section id="github-statistics" class="section-screen section-anchor">
   <ui-section-container [glass]="true" rounded="3xl" spacing="xl">
-    <!-- Header -->
     <ui-section-header
       [eyebrow]="localization.text('github.eyebrow')"
       [title]="localization.text('github.title')"
       [subtitle]="localization.text('github.subtitle')"
-    >
-    </ui-section-header>
+    ></ui-section-header>
 
     @if (hasError) {
       <div
@@ -26,7 +24,6 @@
       </div>
     }
 
-    <!-- Overview -->
     <ui-grid columns="two" gap="4">
       <ui-section-container spacing="md" rounded="2xl" class="metric-tile">
         <p class="section-kicker eyebrow">{{ localization.text('github.repositories') }}</p>
@@ -57,7 +54,6 @@
       </ui-section-container>
     </ui-grid>
 
-    <!-- Contribution Activity -->
     <ui-section-container spacing="md" rounded="2xl" class="analytics-surface">
       <div class="chart-heading mb-6">
         <h2 class="text-lg font-semibold">
@@ -75,9 +71,7 @@
       </div>
     </ui-section-container>
 
-    <!-- Repository & Languages -->
     <ui-grid columns="two" gap="6">
-      <!-- Repository Popularity -->
       <ui-section-container spacing="md" rounded="2xl" class="analytics-surface">
         <div class="chart-heading mb-6">
           <h2 class="text-lg font-semibold">
@@ -100,7 +94,6 @@
         </div>
       </ui-section-container>
 
-      <!-- Languages -->
       <ui-section-container spacing="md" rounded="2xl" class="analytics-surface">
         <div class="chart-heading mb-6">
           <h2 class="text-lg font-semibold">
@@ -119,7 +112,6 @@
       </ui-section-container>
     </ui-grid>
 
-    <!-- Code Activity -->
     <ui-section-container spacing="md" rounded="2xl" class="analytics-surface">
       <div class="chart-heading mb-6">
         <h2 class="text-lg font-semibold">

@@ -45,8 +45,6 @@ export class HomePage implements AfterViewInit, OnDestroy {
     'achievements',
     'experience',
     'projects',
-    'education',
-    'training',
     'github-statistics',
     'languages',
     'contact',

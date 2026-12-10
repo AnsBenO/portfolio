@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -10,21 +10,14 @@ import { LocalizationService } from '../../../core/i18n/localization.service';
   selector: 'ui-theme-toggle',
   imports: [MatButtonModule, MatIconModule, MatMenuModule],
   template: `
-    @if (compact()) {
-      <button
-        mat-icon-button
-        [matMenuTriggerFor]="themeMenu"
-        class="glass-ghost-button"
-        [attr.aria-label]="localization.text('a11y.openAppearance')"
-      >
-        <mat-icon>contrast</mat-icon>
-      </button>
-    } @else {
-      <button mat-button [matMenuTriggerFor]="themeMenu" class="glass-ghost-button">
-        <mat-icon>contrast</mat-icon>
-        {{ localization.text('common.theme') }}: {{ currentThemeLabel() }}
-      </button>
-    }
+    <button
+      mat-icon-button
+      [matMenuTriggerFor]="themeMenu"
+      class="glass-ghost-button"
+      [attr.aria-label]="localization.text('a11y.openAppearance')"
+    >
+      <mat-icon>contrast</mat-icon>
+    </button>
 
     <mat-menu #themeMenu="matMenu" class="glass-menu-panel">
       <button
@@ -70,16 +63,9 @@ import { LocalizationService } from '../../../core/i18n/localization.service';
   `,
 })
 export class ThemeToggleComponent {
-  compact = input(false);
   protected readonly theme = inject(ThemeService);
   protected readonly localization = inject(LocalizationService);
   protected readonly palettes = THEME_PALETTES;
-
-  protected currentThemeLabel(): string {
-    return this.localization.text(
-      this.theme.currentTheme() === 'dark' ? 'common.dark' : 'common.light',
-    );
-  }
 
   protected paletteLabel(palette: ThemePalette): string {
     switch (palette) {

@@ -33,11 +33,11 @@
         </ul>
 
         <div class="flex flex-wrap items-start gap-2">
-          <ui-button variant="primary" [link]="mailLink()" [external]="true" icon="mail">
+          <ui-button variant="primary" [link]="mailLink()" [external]="true">
             {{ localization.text('contact.startConversation') }}
           </ui-button>
           @if (linkedInUrl()) {
-            <ui-button variant="secondary" [link]="linkedInUrl()" [external]="true" icon="groups"
+            <ui-button variant="secondary" [link]="linkedInUrl()" [external]="true"
               >LinkedIn</ui-button
             >
           }

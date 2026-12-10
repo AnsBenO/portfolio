@@ -1,21 +1,17 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
-import { LocalizationService, Locale, TranslationKey } from '../i18n/localization.service';
+import { LocalizationService, Locale } from '../i18n/localization.service';
 import { Achievement } from '../models/achievement.model';
 import { Experience } from '../models/experience.model';
 import { Project } from '../models/project.model';
 import {
   PortfolioBasics,
   PortfolioData,
-  PortfolioEducation,
   PortfolioLanguage,
   PortfolioProject,
   PortfolioProfile,
-  PortfolioSkills,
-  PortfolioTraining,
   PortfolioWork,
 } from '../models/portfolio-data.model';
-import { SkillCategory } from '../models/skill.model';
 
 export interface AboutFact {
   label: string;
@@ -31,17 +27,13 @@ export class PortfolioDataService {
   private readonly statusState = signal<'idle' | 'loading' | 'ready' | 'error'>('idle');
 
   readonly status = this.statusState.asReadonly();
-  readonly isReady = computed(() => this.statusState() === 'ready');
 
   readonly basics = computed<PortfolioBasics | null>(() => this.dataState()?.basics ?? null);
   readonly profiles = computed<PortfolioProfile[]>(() => this.basics()?.profiles ?? []);
   readonly work = computed<PortfolioWork[]>(() => this.dataState()?.work ?? []);
-  readonly education = computed<PortfolioEducation[]>(() => this.dataState()?.education ?? []);
-  readonly training = computed<PortfolioTraining[]>(() => this.dataState()?.training ?? []);
   readonly projects = computed<Project[]>(() =>
     (this.dataState()?.projects ?? []).map((project) => this.toProject(project)),
   );
-  readonly skills = computed<PortfolioSkills | null>(() => this.dataState()?.skills ?? null);
   readonly languages = computed<PortfolioLanguage[]>(() => this.dataState()?.languages ?? []);
   readonly achievements = computed<Achievement[]>(() => this.dataState()?.achievements ?? []);
 
@@ -88,71 +80,6 @@ export class PortfolioDataService {
     return entries;
   });
 
-  readonly skillCategories = computed<SkillCategory[]>(() => {
-    const skills = this.skills();
-
-    if (!skills) {
-      return [];
-    }
-
-    const categoryMap: Array<{
-      key: keyof PortfolioSkills;
-      title: TranslationKey;
-      summary: TranslationKey;
-    }> = [
-      {
-        key: 'programmingLanguages',
-        title: 'skills.programmingLanguages',
-        summary: 'skills.programmingLanguagesSummary',
-      },
-      {
-        key: 'backend',
-        title: 'skills.backend',
-        summary: 'skills.backendSummary',
-      },
-      {
-        key: 'frontend',
-        title: 'skills.frontend',
-        summary: 'skills.frontendSummary',
-      },
-      {
-        key: 'databases',
-        title: 'skills.databases',
-        summary: 'skills.databasesSummary',
-      },
-      {
-        key: 'devOpsAndTools',
-        title: 'skills.devOpsAndTools',
-        summary: 'skills.devOpsAndToolsSummary',
-      },
-      {
-        key: 'projectManagement',
-        title: 'skills.projectManagement',
-        summary: 'skills.projectManagementSummary',
-      },
-      {
-        key: 'architectureAndDesign',
-        title: 'skills.architectureAndDesign',
-        summary: 'skills.architectureAndDesignSummary',
-      },
-      {
-        key: 'maintenanceAndTriaging',
-        title: 'skills.maintenanceAndTriaging',
-        summary: 'skills.maintenanceAndTriagingSummary',
-      },
-    ];
-
-    return categoryMap.map((category) => ({
-      id: category.key,
-      title: this.localization.text(category.title),
-      summary: this.localization.text(category.summary),
-      skills: skills[category.key].map((name, index) => ({
-        name,
-        level: Math.max(64, 92 - index * 4),
-      })),
-    }));
-  });
-
   readonly aboutFacts = computed<AboutFact[]>(() => {
     const basics = this.basics();
 
@@ -175,17 +102,6 @@ export class PortfolioDataService {
         value: `${this.languages().length}`,
       },
     ];
-  });
-
-  readonly topTechnologies = computed<string[]>(() => {
-    const skills = this.skills();
-
-    if (!skills) {
-      return [];
-    }
-
-    const buckets = Object.values(skills).flat();
-    return Array.from(new Set(buckets)).slice(0, 10);
   });
 
   constructor() {

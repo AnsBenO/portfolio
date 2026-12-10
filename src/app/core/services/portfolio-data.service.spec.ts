@@ -54,18 +54,6 @@ function createPortfolioData(role: string): PortfolioData {
       summary: '',
     },
     work: [],
-    education: [],
-    training: [],
-    skills: {
-      programmingLanguages: [],
-      backend: [],
-      frontend: [],
-      databases: [],
-      devOpsAndTools: [],
-      projectManagement: [],
-      architectureAndDesign: [],
-      maintenanceAndTriaging: [],
-    },
     languages: [],
   };
 }

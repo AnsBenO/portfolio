@@ -22,7 +22,7 @@ const SIZE_CLASS: Record<IconButtonSize, string> = {
     @if (useRouterLink()) {
       <a [class]="buttonClass()" [attr.aria-label]="ariaLabel()" [routerLink]="link()">
         @if (svgIcon()) {
-          <mat-icon [svgIcon]="svgIcon()!"></mat-icon>
+          <mat-icon [svgIcon]="svgIcon()!" [class.icon-invert]="isGithubDarkIcon()"></mat-icon>
         } @else {
           <mat-icon>{{ icon() }}</mat-icon>
         }
@@ -33,6 +33,7 @@ const SIZE_CLASS: Record<IconButtonSize, string> = {
         [attr.aria-label]="ariaLabel()"
         [attr.href]="link()"
         [attr.target]="external() ? '_blank' : null"
+        [attr.rel]="external() ? 'noopener noreferrer' : null"
       >
         @if (svgIcon()) {
           <mat-icon [svgIcon]="svgIcon()!" [class.icon-invert]="isGithubDarkIcon()"></mat-icon>

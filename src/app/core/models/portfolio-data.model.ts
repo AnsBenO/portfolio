@@ -54,35 +54,6 @@ export interface PortfolioWork {
   projects: PortfolioWorkProject[];
 }
 
-export interface PortfolioEducation {
-  institution: string;
-  location: string;
-  studyType: string;
-  startDate: string;
-  endDate: string;
-}
-
-export interface PortfolioTraining {
-  name: string;
-  provider: string;
-  location?: string;
-  date?: string;
-  startDate?: string;
-  endDate?: string;
-  highlights: string[];
-}
-
-export interface PortfolioSkills {
-  programmingLanguages: string[];
-  backend: string[];
-  frontend: string[];
-  databases: string[];
-  devOpsAndTools: string[];
-  projectManagement: string[];
-  architectureAndDesign: string[];
-  maintenanceAndTriaging: string[];
-}
-
 export interface PortfolioLanguage {
   language: string;
   fluency: string;
@@ -91,10 +62,7 @@ export interface PortfolioLanguage {
 export interface PortfolioData {
   basics: PortfolioBasics;
   work: PortfolioWork[];
-  education: PortfolioEducation[];
-  training: PortfolioTraining[];
   projects?: PortfolioProject[];
   achievements?: Achievement[];
-  skills: PortfolioSkills;
   languages: PortfolioLanguage[];
 }

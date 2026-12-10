@@ -4,7 +4,6 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./features/home/home.page').then((m) => m.HomePage),
-    data: { title: 'Home' },
   },
   {
     path: '**',

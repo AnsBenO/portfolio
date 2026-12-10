@@ -12,11 +12,4 @@ import { LocalizationService } from '../../../../../../core/i18n/localization.se
 export class ContentProjectCard {
   project = input.required<Project>();
   protected readonly localization = inject(LocalizationService);
-
-  goToSource() {
-    const url = this.project().sourceUrl;
-    if (url) {
-      window.open(url, '_blank');
-    }
-  }
 }

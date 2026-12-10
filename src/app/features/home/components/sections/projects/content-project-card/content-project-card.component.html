@@ -1,25 +1,25 @@
-<div
-  class="group relative flex min-h-90 md:min-w-100 cursor-pointer flex-col overflow-hidden border border-border-rgb bg-surface-1/55 backdrop-blur-2xl transition-all duration-500 hover:-translate-y-2 hover:border-brand-2 hover:shadow-[0_0_0_1px_rgb(var(--brand-rgb))] hover:shadow-[rgb(var(--brand-rgb)/0.18)]"
-  (click)="goToSource()"
+<a
+  class="group relative flex min-h-90 cursor-pointer flex-col overflow-hidden border border-border-rgb bg-surface-1/55 backdrop-blur-2xl transition-all duration-500 hover:-translate-y-2 hover:border-brand-2 hover:shadow-[0_0_0_1px_rgb(var(--brand-rgb))] hover:shadow-[rgb(var(--brand-rgb)/0.18)] md:min-w-100"
+  [href]="project().sourceUrl || null"
+  target="_blank"
+  rel="noopener noreferrer"
 >
-  <!-- Image -->
   <img
     [src]="project().thumbnailUrl"
     [alt]="project().title"
+    loading="lazy"
+    decoding="async"
     class="absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 group-hover:scale-105 group-hover:brightness-110 group-hover:saturate-125"
   />
 
-  <!-- Soft vignette -->
   <div class="absolute inset-0 bg-black/10"></div>
 
-  <!-- Hover glow -->
   <div
-    class="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-linear-to-br from-[rgb(var(--brand-rgb)/0.18)] via-transparent to-[rgb(var(--brand-rgb)/0.08)]"
+    class="absolute inset-0 bg-linear-to-br from-[rgb(var(--brand-rgb)/0.18)] via-transparent to-[rgb(var(--brand-rgb)/0.08)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
   ></div>
 
-  <!-- Glass content panel -->
   <div
-    class="relative z-20 mt-auto border-t border-border-1/25 bg-surface-1/75 dark:bg-surface-1/75 backdrop-blur-xl p-6"
+    class="relative z-20 mt-auto border-t border-border-1/25 bg-surface-1/75 p-6 backdrop-blur-xl dark:bg-surface-1/75"
   >
     <div class="flex items-start justify-between gap-4">
       <div class="min-w-0 flex-1">
@@ -56,10 +56,6 @@
       <span class="text-xs font-medium uppercase text-[hsl(var(--text-2))]">
         {{ localization.text('projects.personal') }}
       </span>
-
-      <!-- <span class="text-xs text-[hsl(var(--text-2))]">
-                        2026
-                  </span> -->
     </div>
   </div>
-</div>
+</a>

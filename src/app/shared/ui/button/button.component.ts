@@ -32,6 +32,7 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
         [class]="buttonClass()"
         [attr.href]="link()"
         [attr.target]="external() ? '_blank' : null"
+        [attr.rel]="external() ? 'noopener noreferrer' : null"
       >
         <ng-container *ngTemplateOutlet="content"></ng-container>
       </a>

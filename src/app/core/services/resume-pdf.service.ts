@@ -1,15 +1,17 @@
 import { Injectable } from '@angular/core';
-import pdfMake from 'pdfmake/build/pdfmake';
-import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { PortfolioData, PortfolioWork, PortfolioWorkProject } from '../models/portfolio-data.model';
-
-(pdfMake as any).vfs = (pdfFonts as any).vfs;
 
 @Injectable({
   providedIn: 'root',
 })
 export class ResumePdfService {
-  generate(data: PortfolioData): void {
+  async generate(data: PortfolioData): Promise<void> {
+    const pdfMakeModule = await import('pdfmake/build/pdfmake');
+    const pdfFontsModule = await import('pdfmake/build/vfs_fonts');
+    const pdfMake = (pdfMakeModule as any).default ?? pdfMakeModule;
+    const pdfFonts = (pdfFontsModule as any).default ?? pdfFontsModule;
+    (pdfMake as any).vfs = (pdfFonts as any).vfs;
+
     const documentDefinition = {
       pageSize: 'A4',
 
@@ -22,9 +24,6 @@ export class ResumePdfService {
 
         this.buildSectionTitle('PROFESSIONAL EXPERIENCE'),
         ...this.buildExperience(data.work),
-
-        this.buildSectionTitle('TECHNICAL SKILLS'),
-        this.buildSkills(data.skills),
 
         this.buildSectionTitle('LANGUAGES'),
         this.buildLanguages(data.languages),
@@ -191,46 +190,6 @@ export class ResumePdfService {
       margin: [8, 0, 0, 6],
     };
   }
-  private buildSkills(skills: PortfolioData['skills']): any {
-    const groups = [
-      ['Programming Languages', skills.programmingLanguages],
-      ['Backend', skills.backend],
-      ['Frontend', skills.frontend],
-      ['Databases', skills.databases],
-      ['DevOps & Tools', skills.devOpsAndTools],
-      ['Project Management', skills.projectManagement],
-      ['Architecture & Design', skills.architectureAndDesign],
-      ['Maintenance & Triaging', skills.maintenanceAndTriaging],
-    ];
-
-    return {
-      table: {
-        widths: [120, '*'],
-        body: groups.map(([name, values]) => [
-          {
-            text: name,
-            style: 'skillName',
-            border: [false, false, false, false],
-          },
-          {
-            text: (values as string[]).join(' · '),
-            style: 'skillValues',
-            border: [false, false, false, false],
-          },
-        ]),
-      },
-
-      layout: {
-        hLineWidth: () => 0,
-        vLineWidth: () => 0,
-        paddingTop: () => 2,
-        paddingBottom: () => 2,
-        paddingLeft: () => 0,
-        paddingRight: () => 5,
-      },
-    };
-  }
-
   private buildLanguages(languages: PortfolioData['languages']): any {
     return {
       columns: languages.map((language) => ({

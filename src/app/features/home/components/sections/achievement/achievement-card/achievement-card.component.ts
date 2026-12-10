@@ -14,20 +14,22 @@ import { AchievementDialogComponent } from '../achievement-dialog/achievement-di
       class="achievement-card group glass-card relative flex w-full flex-col gap-3 rounded-3xl p-5 text-start sm:p-6"
       (click)="openDetails()"
     >
-      <div class="flex items-center gap-3">
+      <span class="flex items-center gap-3">
         <span
           class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[hsl(var(--border-1)/0.35)] bg-[rgba(var(--brand-rgb),0.18)] transition-colors duration-300 group-hover:bg-[rgba(var(--brand-rgb),0.28)]"
         >
           <mat-icon class="text-[20px] text-[hsl(var(--brand-1))]">emoji_events</mat-icon>
         </span>
-        <p class="eyebrow">{{ achievement().project }}</p>
-      </div>
+        <span class="eyebrow">{{ achievement().project }}</span>
+      </span>
 
-      <h3 class="text-lg font-semibold text-[hsl(var(--text-1))]">{{ achievement().title }}</h3>
+      <span class="block text-lg font-semibold text-[hsl(var(--text-1))]">
+        {{ achievement().title }}
+      </span>
 
-      <p class="line-clamp-2 text-sm leading-relaxed text-[hsl(var(--text-2))]">
+      <span class="line-clamp-2 block text-sm leading-relaxed text-[hsl(var(--text-2))]">
         {{ achievement().description }}
-      </p>
+      </span>
 
       @if (achievement().impact) {
         <span class="pill-label mt-1 w-fit">{{ localization.text('achievements.impact') }}</span>
